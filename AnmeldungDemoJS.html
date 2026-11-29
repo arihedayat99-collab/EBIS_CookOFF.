@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Anmelden – CookOFF</title>
+
+    <style>
+        body {
+            background: #fcf1e3;
+            font-family: Arial, sans-serif;
+            color: #6b5a4e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .karte {
+            background: white;
+            width: 360px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e6cbb0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e8492a;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #e8492a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #fcf1e3;
+        }
+
+        .hinweis {
+            text-align: center;
+            margin-top: 18px;
+            color: #6b5a4e;
+        }
+
+        .hinweis a {
+            color: #e8492a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .hinweis a:hover {
+            text-decoration: underline;
+        }
+
+        .fehler {
+            color: #c0392b;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .erfolg {
+            display: none;
+            text-align: center;
+        }
+
+        .name {
+            color: #e8492a;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .anzeigen {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .anzeigen input {
+            width: auto;
+            margin: 0;
+        }
+
+
+    </style>
+
+</head>
+<body>
+<div class="karte">
+    <h1 id="titel">Anmelden</h1>
+    <p id="untertitel">Schön, dass du wieder da bist!</p>
+
+    <form id="loginForm" action="#" method="post">
+
+        <label for="login">Benutzername oder E-Mail</label>
+        <input type="text" id="login" name="login" required>
+
+        <label for="passwort">Passwort</label>
+        <input type="password" id="passwort" name="passwort" required>
+
+        <label class="anzeigen">
+            <input type="checkbox" id="zeigePasswort"> Passwort anzeigen
+        </label>
+
+        <button type="submit">Einloggen</button>
+    </form>
+
+    <p id="fehler" class="fehler"></p>
+
+    <div id="erfolg" class="erfolg">
+        <h2>Willkommen zurück, <span id="erfolgName" class="name"></span>!</h2>
+        <p id="rollenText"></p>
+    </div>
+
+    <p id="hinweis" class="hinweis">Noch kein Konto? <a href="registrierung.html">Jetzt registrieren</a></p>
+</div>
+
+<!-- JS!!! aufpassen beim kommentaren sonst code funktioniert nicht -->
+<script>
+    // NUR SO KOMMENTARE SCHREIBEN
+    // Testpersonen
+    const nutzer = [
+        { benutzername: "Kochmaus",     e_mail: "lenakoch@test.de",   passwort: "Lena.2335",  vorname: "Lena",  rolle: "mitglied" },
+        { benutzername: "Pfannenheld",  e_mail: "tomchef@test.de",    passwort: "Tom.4812",   vorname: "Tom",   rolle: "mitglied" },
+        { benutzername: "FitFoodie",    e_mail: "annafit@test.de",    passwort: "Anna.7720",  vorname: "Anna",  rolle: "mitglied" },
+        { benutzername: "Nudelkönig",   e_mail: "maxmampft@test.de",  passwort: "Max.1964",   vorname: "Max",   rolle: "mitglied" },
+        { benutzername: "Backfee",      e_mail: "juliabackt@test.de", passwort: "Julia.5531", vorname: "Julia", rolle: "mitglied" },
+        { benutzername: "CookOffAdmin", e_mail: "admin@test.de",      passwort: "Admin.9000", vorname: "Sara",  rolle: "admin" }
+    ];
+
+    // Elemente finden
+    const form          = document.getElementById("loginForm");
+    const login         = document.getElementById("login");
+    const passwort      = document.getElementById("passwort");
+    const zeigePasswort = document.getElementById("zeigePasswort");
+    const fehler        = document.getElementById("fehler");
+    const erfolg        = document.getElementById("erfolg");
+    const erfolgName    = document.getElementById("erfolgName");
+    const rollenText    = document.getElementById("rollenText");
+    const titel         = document.getElementById("titel");
+    const untertitel    = document.getElementById("untertitel");
+    const hinweis       = document.getElementById("hinweis");
+
+    
+    zeigePasswort.addEventListener("change", function () {
+        if (zeigePasswort.checked) {
+            passwort.type = "text";
+        } else {
+            passwort.type = "password";
+        }
+    });
+
+
+    // Einloggen
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        
+        const gefunden = nutzer.find(function (n) {
+            return (n.benutzername === login.value || n.e_mail === login.value)
+                && n.passwort === passwort.value;
+        });
+
+        if (!gefunden) {
+            fehler.textContent = "Benutzername oder Passwort ist falsch.";
+            return;
+        }
+
+        fehler.textContent = "";
+        erfolgName.textContent = gefunden.vorname;
+
+        if (gefunden.rolle === "admin") {
+            rollenText.textContent = "Du bist als Admin angemeldet.";
+        } else {
+            rollenText.textContent = "Viel Spaß beim Kochen!";
+        }
+
+        titel.style.display = "none";
+        untertitel.style.display = "none";
+        form.style.display = "none";
+        hinweis.style.display = "none";
+        erfolg.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
