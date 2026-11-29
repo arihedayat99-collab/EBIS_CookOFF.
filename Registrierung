@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8">
+	<title> Registrieren - CookOFF </title>
+
+<style>
+		@font-face {
+    		font-family: "Boston Angel";
+    		src: url("fonts/boston-angel.ttf") format("truetype");
+		}
+
+		h1 {
+    font-family: "Boston Angel", cursive;
+		}
+
+		body {
+			background: #fcf1e3;
+			font-family: Arial, sans-serif;
+			color: #6b5a4e;
+			display:flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 100vh;
+			margin: 0;
+		}
+
+		.karte {
+			background: white;
+    		width: 360px;
+    		padding: 30px;
+    		border-radius: 16px;
+    		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e6cbb0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: e8492a;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: e8492a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e8492a;
+        }
+
+ .hinweis {
+            text-align: center;
+            margin-top: 18px;
+            color: #6b5a4e;
+        }
+
+        .hinweis a {
+            color: e8492a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .hinweis a:hover {
+            text-decoration: underline;
+        }
+
+ .fehler {
+            color: #c0392b;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .erfolg {
+            display: none;
+            text-align: center;
+        }
+
+        .erfolg a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: e8492a;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .name {
+            color: #e8492a;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .zentriert {
+            text-align: center;
+        }
+
+        .anzeigen {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .anzeigen input {
+            width: auto;
+            margin: 0;
+        }
+</style> 
+
+</head>
+
+	<body>
+
+<div class="karte">
+        <h1 id="titel"> Konto erstellen </h1>
+
+        <p id="begruessung"> Willkommen bei CookOFF </p>
+
+        <form id="registrierForm" action="#" method="post">
+
+            <label for="vorname">Vorname</label>
+            <input type="text" id="vorname" name="vorname" required>
+
+            <label for="nachname">Nachname</label>
+            <input type="text" id="nachname" name="nachname" required>
+
+            <label for="benutzername">Benutzername</label>
+            <input type="text" id="benutzername" name="benutzername" required maxlength="50">
+
+            <label for="e_mail">E-Mail</label>
+            <input type="email" id="e_mail" name="e_mail" required>
+
+            <label for="passwort">Passwort</label>
+            <input type="password" id="passwort" name="passwort" required minlength="8">
+
+            <label for="passwort2">Passwort wiederholen</label>
+            <input type="password" id="passwort2" name="passwort2" required minlength="8">
+
+ 			<label class="anzeigen">
+                <input type="checkbox" id="zeigePasswort"> Passwort anzeigen
+            </label>
+
+            <button type="submit">Registrieren</button>
+        </form>
+
+         <p id="fehler" class="fehler"></p>
+
+			<div id="erfolg" class="erfolg">
+   				 <h2>Du hast es geschafft!</h2>
+  				  <p>Willkommen bei CookOFF, <span id="erfolgName" class="name"></span>!</p>
+   				 <a href="login.html">Jetzt anmelden</a>
+</div>
+
+                <p id="hinweis" class="hinweis">Schon registriert? <a href="login.html">Hier anmelden</a></p>
+    </div>
+
+
+<!-- JavaScript, damit die Anmeldung bei uns funktioniert -->
+
+<script>
+ //passende Atribute finden
+    const form        = document.getElementById("registrierForm");
+    const vorname     = document.getElementById("vorname");
+    const nachname    = document.getElementById("nachname");
+    const passwort    = document.getElementById("passwort");
+    const passwort2   = document.getElementById("passwort2");
+    const zeigePasswort = document.getElementById("zeigePasswort");
+    const fehler      = document.getElementById("fehler");
+    const begruessung = document.getElementById("begruessung");
+    const erfolg      = document.getElementById("erfolg");
+    const erfolgName = document.getElementById("erfolgName");
+    const titel      = document.getElementById("titel");
+	const hinweis    = document.getElementById("hinweis");
+
+
+    // Passwort anzeigen oder verstecken
+    zeigePasswort.addEventListener("change", function () {
+        if (zeigePasswort.checked) {
+            passwort.type = "text";
+            passwort2.type = "text";
+        } else {
+            passwort.type = "password";
+            passwort2.type = "password";
+        }
+
+	});
+
+       form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+// Passwörter vergleichen
+        if (passwort.value !== passwort2.value) {
+            fehler.textContent = "Die Passwörter stimmen nicht überein.";
+            return;
+        }
+
+        fehler.textContent = "";
+
+
+        erfolgName.textContent = vorname.value;
+
+        titel.style.display = "none";         // "Konto erstellen" weg
+        begruessung.style.display = "none";   // "Hallo Lena Schmidt!" ausblenden
+        form.style.display = "none";          // Formular ausblenden
+        hinweis.style.display = "none";       // "Schon registriert?" ausblenden
+
+        erfolg.style.display = "block";       // Erfolgskasten zeigen
+    });
+
+</script>
+
+</body>
+</html>
