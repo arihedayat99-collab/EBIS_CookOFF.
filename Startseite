@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CookOFF</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#2E7D32;
+    --primary-dark:#1B5E20;
+    --primary-light:#A5D6A7;
+    --background:#F4FBF4;
+    --surface:#FFFFFF;
+    --text:#1F2937;
+    --text-light:#6B7280;
+    --border:#DCE8DC;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:var(--background);
+    color:var(--text);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    position:sticky;
+    top:0;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:var(--primary-dark);
+}
+
+.search{
+    width:45%;
+}
+
+.search input{
+    width:100%;
+    padding:15px 25px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    outline:none;
+}
+
+.nav-icons{
+    display:flex;
+    gap:25px;
+    font-size:22px;
+}
+
+/* HERO */
+
+.hero{
+    margin:40px auto;
+    width:90%;
+    background:linear-gradient(
+        135deg,
+        #1B5E20,
+        #4CAF50,
+        #A5D6A7
+    );
+    border-radius:30px;
+    padding:80px;
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:22px;
+}
+
+.hero-buttons{
+    margin-top:30px;
+}
+
+.hero-buttons button{
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    margin-right:12px;
+}
+
+.primary{
+    background:white;
+    color:var(--primary-dark);
+}
+
+.secondary{
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+/* SECTIONEN */
+
+.section{
+    width:90%;
+    margin:auto;
+    margin-bottom:60px;
+}
+
+.section-title{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+/* SCROLL */
+
+.horizontal-scroll{
+    display:flex;
+    gap:25px;
+    overflow-x:auto;
+    padding-bottom:10px;
+}
+
+/* CARDS */
+
+.card{
+    min-width:320px;
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    box-shadow:0 8px 25px rgba(46,125,50,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card-content{
+    padding:20px;
+}
+
+.match{
+    color:var(--primary);
+    font-weight:700;
+}
+
+/* BILD PLATZHALTER */
+
+.image-placeholder{
+    width:100%;
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(
+        135deg,
+        #E8F5E9,
+        #A5D6A7
+    );
+    color:var(--primary-dark);
+    font-weight:700;
+    font-size:22px;
+}
+
+/* KATEGORIEN */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.category{
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #66BB6A
+    );
+    color:white;
+    padding:40px;
+    border-radius:25px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.category:hover{
+    transform:translateY(-5px);
+}
+
+/* CONTENT */
+
+.content-area{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+.feed-post{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    margin-bottom:25px;
+    border:1px solid var(--border);
+    box-shadow:0 5px 15px rgba(0,0,0,.06);
+}
+
+.feed-header{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.avatar{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:var(--primary);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-weight:700;
+}
+
+.feed-post-image{
+    margin-top:20px;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:sticky;
+    top:100px;
+}
+
+.widget{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    margin-bottom:20px;
+    border:1px solid var(--border);
+    box-shadow:0 5px 15px rgba(0,0,0,.06);
+}
+
+.widget ul{
+    list-style:none;
+    margin-top:15px;
+}
+
+.widget li{
+    padding:8px 0;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    width:90%;
+    margin:70px auto;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.dashboard-box{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    border:1px solid var(--border);
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--primary-dark);
+    color:white;
+    padding:60px;
+    margin-top:80px;
+}
+
+footer ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+footer li{
+    margin-bottom:10px;
+}
+
+@media(max-width:900px){
+
+    .categories{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .content-area{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero{
+        padding:40px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    header{
+        padding:20px;
+    }
+
+    .search{
+        width:35%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">CookOFF</div>
+
+<div class="search">
+<input type="text" placeholder="Was möchtest du heute entdecken?">
+</div>
+
+<div class="nav-icons">
+<div>🔔</div>
+<div>💬</div>
+<div>👤</div>
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>Hallo, Max Mustermann</h1>
+
+<p>Entdecke Inhalte, die perfekt zu Deinen Interessen passen.</p>
+
+<div class="hero-buttons">
+<button class="primary">Jetzt entdecken</button>
+<button class="secondary">KI Empfehlungen</button>
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Für dich ausgewählt</h2>
+
+<div class="horizontal-scroll">
+
+<div class="card">
+<div class="image-placeholder">Bild</div>
+<div class="card-content">
+<p class="match">100% passend</p>
+<h3>Neue Rezepte</h3>
+<p>Probiere etwas Neues aus.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="image-placeholder">Bild</div>
+<div class="card-content">
+<p class="match">94% passend</p>
+<h3>Rezepte für Dich</h3>
+<p>Dein neues Lieblingsrezept wartet.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="image-placeholder">Bild</div>
+<div class="card-content">
+<p class="match">100% passend</p>
+<h3>Gesunde Küche</h3>
+<p>Gesund essen leicht gemacht.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Kategorien</h2>
+
+<div class="categories">
+
+<div class="category">
+<h3>📚 Kochen Lernen</h3>
+</div>
+
+<div class="category">
+<h3>👨‍🍳 CookOFF Community</h3>
+</div>
+
+<div class="category">
+<h3>🥗 Gesund Essen</h3>
+</div>
+
+<div class="category">
+<h3>🌍 Internationale Küche</h3>
+</div>
+
+</div>
+
+</section>
+
+<div class="content-area">
+
+<div>
+
+<h2 class="section-title">Community Feed</h2>
+
+<div class="feed-post">
+
+<div class="feed-header">
+<div class="avatar">MM</div>
+<div>
+<h4>Max Mustermann</h4>
+<small>vor 2 Stunden</small>
+</div>
+</div>
+
+<p style="margin-top:20px;">
+Kochen ist ein Gefühl.
+</p>
+
+<div class="feed-post-image">
+<div class="image-placeholder">Bild</div>
+</div>
+
+</div>
+
+<div class="feed-post">
+
+<div class="feed-header">
+<div class="avatar">SM</div>
+<div>
+<h4>Sarah Müller</h4>
+<small>vor 5 Stunden</small>
+</div>
+</div>
+
+<p style="margin-top:20px;">
+Wie können wir ein CookOFF veranstallten?
+</p>
+
+<div class="feed-post-image">
+<div class="image-placeholder">Bild</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="sidebar">
+
+<div class="widget">
+<h3>🔥 Trending Hashtags</h3>
+<ul>
+<li>#Kochen</li>
+<li>#CookOFF</li>
+<li>#Gesund_Kochen</li>
+<li>#Neue_Rezepte</li>
+</ul>
+</div>
+
+<div class="widget">
+<h3>🏆 Top Experten</h3>
+<ul>
+<li>Dr. Anna Becker</li>
+<li>Max Weber</li>
+<li>Julia Keller</li>
+</ul>
+</div>
+
+<div class="widget">
+<h3>👥 Aktive Mitglieder</h3>
+<h2>3.521</h2>
+</div>
+
+</div>
+
+</div>
+
+<section class="dashboard">
+
+<h2 class="section-title">Mein Dashboard</h2>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-box">
+<h3>Zuletzt angesehen</h3>
+</div>
+
+<div class="dashboard-box">
+<h3>Gespeicherte Inhalte</h3>
+</div>
+
+<div class="dashboard-box">
+<h3>Meine Rezepte</h3>
+</div>
+
+<div class="dashboard-box">
+<h3>Lernfortschritt</h3>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>CookOFF</h2>
+
+<ul>
+<li>Impressum</li>
+<li>Datenschutz</li>
+<li>Kontakt</li>
+<li>FAQ</li>
+<li>Hilfe</li>
+</ul>
+
+</footer>
+
+</body>
+</html>
