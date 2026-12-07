@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startseite – CookOFF</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fcf1e3;
+            font-family: Arial, sans-serif;
+            color: #6b5a4e;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* ---------- Kopfzeile / Navigation ---------- */
+        header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 14px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e8492a;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #6b5a4e;
+            text-decoration: none;
+            font-weight: bold;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            color: #e8492a;
+            border-bottom-color: #e8492a;
+        }
+
+        nav a.aktiv {
+            color: #e8492a;
+            border-bottom-color: #e8492a;
+        }
+
+        .nutzerbereich {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #e8492a;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .abmelden {
+            background: #e8492a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .abmelden:hover {
+            background: #c93c21;
+        }
+
+        /* ---------- Grundgerüst ---------- */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        .begruessung {
+            margin-bottom: 26px;
+        }
+
+        .begruessung h1 {
+            margin: 0 0 6px;
+            color: #4a3b31;
+        }
+
+        .begruessung p {
+            margin: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8492a;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* ---------- Karten-Raster ---------- */
+        .raster {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .karte {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .karte h2 {
+            margin: 0 0 14px;
+            font-size: 19px;
+            color: #4a3b31;
+        }
+
+        .karte.wettbewerb {
+            border-left: 6px solid #e8492a;
+        }
+
+        .karte.wettbewerb h2 {
+            color: #e8492a;
+        }
+
+        .metazeile {
+            font-size: 14px;
+            margin: 0 0 4px;
+        }
+
+        .metazeile strong {
+            color: #4a3b31;
+        }
+
+        /* ---------- Buttons ---------- */
+        button.aktion {
+            width: 100%;
+            margin-top: 16px;
+            padding: 11px;
+            background: #e8492a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button.aktion:hover {
+            background: #c93c21;
+        }
+
+        button.aktion.zweit {
+            background: white;
+            color: #e8492a;
+            border: 2px solid #e8492a;
+        }
+
+        button.aktion.zweit:hover {
+            background: #fcf1e3;
+        }
+
+        /* ---------- Listen ---------- */
+        ul.rezepte {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul.rezepte li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0e2d2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        ul.rezepte li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .rezeptname {
+            font-weight: bold;
+            color: #4a3b31;
+        }
+
+        .rezeptinfo {
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .sterne {
+            color: #e8492a;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* ---------- Admin-Bereich ---------- */
+        .admin {
+            margin-top: 26px;
+            background: #fff5ec;
+            border: 2px dashed #e6cbb0;
+        }
+
+        .admin h2 {
+            color: #c93c21;
+        }
+
+        .admin-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .admin-links button {
+            flex: 1 1 200px;
+            width: auto;
+            margin-top: 0;
+        }
+
+        /* ---------- Hinweis am Seitenende ---------- */
+        .fussnote {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+            font-size: 13px;
+            text-align: center;
+            color: #9a8a7d;
+        }
+
+        /* ---------- Verstecken ohne Klasse ---------- */
+        .versteckt {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CookOFF</div>
+
+    <nav>
+        <a href="startseite.html" class="aktiv">Start</a>
+        <a href="rezepte.html">Rezepte</a>
+        <a href="wettbewerbe.html">Wettbewerbe</a>
+        <a href="rangliste.html">Rangliste</a>
+        <a href="profil.html">Profil</a>
+    </nav>
+
+    <div class="nutzerbereich">
+        <div class="avatar" id="avatarInitiale">?</div>
+        <button class="abmelden" id="abmelden">Abmelden</button>
+    </div>
+</header>
+
+<main>
+    <div class="begruessung">
+        <h1>Hallo <span id="vorname">Gast</span><span class="badge versteckt" id="adminBadge">Admin</span>!</h1>
+        <p id="untertitel">Schön, dass du wieder da bist. Was kochst du heute?</p>
+    </div>
+
+    <div class="raster">
+
+        <!-- Karte 1: Aktueller Wettbewerb -->
+        <section class="karte wettbewerb">
+            <h2>Laufender Wettbewerb</h2>
+            <p class="metazeile"><strong>Thema:</strong> Herbstküche</p>
+            <p class="metazeile"><strong>Einsendeschluss:</strong> 20.12.2026</p>
+            <p class="metazeile"><strong>Teilnehmer:</strong> 24</p>
+            <button class="aktion" id="btnWettbewerb">Zum Wettbewerb</button>
+        </section>
+
+        <!-- Karte 2: Deine Rezepte -->
+        <section class="karte">
+            <h2>Deine letzten Rezepte</h2>
+            <ul class="rezepte" id="rezeptListe">
+                <!-- wird per JavaScript gefüllt -->
+            </ul>
+            <button class="aktion zweit" id="btnNeuesRezept">Neues Rezept anlegen</button>
+        </section>
+
+        <!-- Karte 3: Schnellzugriff / Favoriten -->
+        <section class="karte">
+            <h2>Beliebte Rezepte</h2>
+            <ul class="rezepte" id="beliebteListe">
+                <!-- wird per JavaScript gefüllt -->
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- Admin-Bereich, nur für rolle === "admin" -->
+    <section class="karte admin versteckt" id="adminBereich">
+        <h2>Admin-Bereich</h2>
+        <p class="metazeile">Du bist als Administrator angemeldet und kannst Inhalte verwalten.</p>
+        <div class="admin-links">
+            <button class="aktion" id="btnNutzer">Nutzer verwalten</button>
+            <button class="aktion" id="btnWettbewerbe">Wettbewerbe verwalten</button>
+            <button class="aktion zweit" id="btnRezepteVerwalten">Rezepte freigeben</button>
+        </div>
+    </section>
+</main>
+
+<p class="fussnote">CookOFF – Uni-Projekt · Startseite (Prototyp)</p>
+
+<script>
+    // NUR SO KOMMENTARE SCHREIBEN
+
+    // Wird beim Login in sessionStorage gespeichert (Schlüssel: "nutzer")
+    // Danach hier auslesen. Ohne Anmeldung -> zurück zur Login-Seite.
+
+    const gespeichert = sessionStorage.getItem("nutzer");
+
+    if (!gespeichert) {
+        window.location.href = "anmeldung.html";
+    } else {
+        const nutzer = JSON.parse(gespeichert);
+
+        // Elemente finden
+        const vorname      = document.getElementById("vorname");
+        const untertitel   = document.getElementById("untertitel");
+        const avatar       = document.getElementById("avatarInitiale");
+        const adminBadge   = document.getElementById("adminBadge");
+        const adminBereich = document.getElementById("adminBereich");
+        const rezeptListe  = document.getElementById("rezeptListe");
+        const beliebteListe = document.getElementById("beliebteListe");
+
+        // Begrüßung setzen
+        vorname.textContent = nutzer.vorname;
+        avatar.textContent  = nutzer.vorname.charAt(0).toUpperCase();
+
+        if (nutzer.rolle === "admin") {
+            untertitel.textContent = "Du bist als Admin angemeldet.";
+            adminBadge.classList.remove("versteckt");
+            adminBereich.classList.remove("versteckt");
+        } else {
+            untertitel.textContent = "Viel Spaß beim Kochen!";
+        }
+
+        // Beispieldaten - später durch die Datenbank ersetzen
+        // (SELECT ... FROM rezepte WHERE benutzer_id = ?)
+        const meineRezepte = [
+            { name: "Kürbissuppe mit Ingwer", dauer: "35 Min", sterne: 4.5 },
+            { name: "Ofengemüse mit Feta",    dauer: "45 Min", sterne: 4.0 },
+            { name: "Apfelkuchen",            dauer: "80 Min", sterne: 5.0 }
+        ];
+
+        const beliebteRezepte = [
+            { name: "Spaghetti Carbonara", autor: "Pfannenheld", sterne: 4.8 },
+            { name: "Ramen mit Ei",        autor: "Nudelkönig",  sterne: 4.7 },
+            { name: "Zimtschnecken",       autor: "Backfee",     sterne: 4.6 }
+        ];
+
+        // Rezeptliste füllen
+        meineRezepte.forEach(function (r) {
+            const eintrag = document.createElement("li");
+            eintrag.innerHTML =
+                '<div>' +
+                    '<div class="rezeptname">' + r.name + '</div>' +
+                    '<div class="rezeptinfo">' + r.dauer + '</div>' +
+                '</div>' +
+                '<div class="sterne">' + r.sterne.toFixed(1) + ' ★</div>';
+            rezeptListe.appendChild(eintrag);
+        });
+
+        // Beliebte Rezepte füllen
+        beliebteRezepte.forEach(function (r) {
+            const eintrag = document.createElement("li");
+            eintrag.innerHTML =
+                '<div>' +
+                    '<div class="rezeptname">' + r.name + '</div>' +
+                    '<div class="rezeptinfo">von ' + r.autor + '</div>' +
+                '</div>' +
+                '<div class="sterne">' + r.sterne.toFixed(1) + ' ★</div>';
+            beliebteListe.appendChild(eintrag);
+        });
+
+        // Abmelden
+        document.getElementById("abmelden").addEventListener("click", function () {
+            sessionStorage.removeItem("nutzer");
+            window.location.href = "anmeldung.html";
+        });
+
+        // Navigations-Buttons (Seiten existieren noch nicht -> Hinweis)
+        function nochNichtDa() {
+            alert("Diese Seite gibt es noch nicht.");
+        }
+
+        document.getElementById("btnWettbewerb").addEventListener("click", nochNichtDa);
+        document.getElementById("btnNeuesRezept").addEventListener("click", nochNichtDa);
+        document.getElementById("btnNutzer").addEventListener("click", nochNichtDa);
+        document.getElementById("btnWettbewerbe").addEventListener("click", nochNichtDa);
+        document.getElementById("btnRezepteVerwalten").addEventListener("click", nochNichtDa);
+    }
+</script>
+
+</body>
+</html>
